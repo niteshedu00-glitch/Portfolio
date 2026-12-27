@@ -27,3 +27,56 @@ def create_contact(db: Session, payload: ContactCreate) -> ContactMessage:
     db.commit()
     db.refresh(contact)
     return contact
+
+
+def create_project(db: Session, values: dict) -> Project:
+    project = Project(**values)
+    db.add(project)
+    db.commit()
+    db.refresh(project)
+    return project
+
+
+def update_project(db: Session, project: Project, values: dict) -> Project:
+    for key, value in values.items():
+        setattr(project, key, value)
+    db.commit()
+    db.refresh(project)
+    return project
+
+
+def delete_record(db: Session, record: Project | Experience | Skill) -> None:
+    db.delete(record)
+    db.commit()
+
+
+def create_experience(db: Session, values: dict) -> Experience:
+    record = Experience(**values)
+    db.add(record)
+    db.commit()
+    db.refresh(record)
+    return record
+
+
+def update_experience(db: Session, record: Experience, values: dict) -> Experience:
+    for key, value in values.items():
+        setattr(record, key, value)
+    db.commit()
+    db.refresh(record)
+    return record
+
+
+def create_skill(db: Session, values: dict) -> Skill:
+    record = Skill(**values)
+    db.add(record)
+    db.commit()
+    db.refresh(record)
+    return record
+
+
+def update_skill(db: Session, record: Skill, values: dict) -> Skill:
+    for key, value in values.items():
+        setattr(record, key, value)
+    db.commit()
+    db.refresh(record)
+    return record
